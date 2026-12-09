@@ -6,7 +6,9 @@ import { logixlysia } from "logixlysia";
 import { env } from "@/common/env";
 import { auth } from "@/services/auth";
 
-export const app = new Elysia({
+import { TagsController } from "./modules/tags";
+
+const app = new Elysia({
   serve: { maxRequestBodySize: env.MAX_BODY_SIZE },
 })
   .use(
@@ -42,6 +44,7 @@ export const app = new Elysia({
       enabled: env.ENABLE_OPENAPI,
     })
   )
-  .mount(auth.handler);
+  .mount(auth.handler)
+  .group("/api", (group) => group.use(TagsController));
 
-export type App = typeof app;
+export { app };

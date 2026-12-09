@@ -18,5 +18,6 @@ export default defineConfig({
     "typescript/parameter-properties": "off",
     "no-redeclare": "off",
     "arrow-body-style": "off",
+    "typescript/no-explicit-any": "off",
   },
 });
