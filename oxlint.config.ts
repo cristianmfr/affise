@@ -1,13 +1,13 @@
 import { defineConfig } from "oxlint";
 import core from "ultracite/oxlint/core";
 import drizzle from "ultracite/oxlint/drizzle";
+import next from "ultracite/oxlint/next";
 import react from "ultracite/oxlint/react";
 import reactNative from "ultracite/oxlint/react-native";
-import tanstack from "ultracite/oxlint/tanstack";
 
 export default defineConfig({
   env: core.env,
-  extends: [core, react, tanstack, reactNative, drizzle],
+  extends: [core, react, next, reactNative, drizzle],
   ignorePatterns: core.ignorePatterns,
   rules: {
     "func-style": "off",

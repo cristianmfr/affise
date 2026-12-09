@@ -1,0 +1,29 @@
+{
+  "name": "@affise/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@heroui/react": "^3.2.9",
+    "@heroui/styles": "^3.2.9",
+    "@hookform/resolvers": "^7.0.12",
+    "@teispace/next-themes": "catalog:",
+    "better-auth": "catalog:",
+    "next": "16.5.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-hook-form": "^7.93.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "catalog:",
+    "@types/react": "^catalog:",
+    "@types/react-dom": "^catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}
