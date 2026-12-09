@@ -19,6 +19,7 @@
   "scripts": {
     "check": "ultracite check",
     "fix": "ultracite fix",
+    "dev:server": "turbo run dev -F @affise/server --",
     "db:push": "turbo run db:push -F @affise/db --",
     "db:studio": "turbo run db:studio -F @affise/db --",
     "db:generate": "turbo run db:generate -F @affise/db --",

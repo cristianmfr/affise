@@ -30,6 +30,7 @@ function validateEnv(processEnv: NodeJS.ProcessEnv) {
     DB_DATABASE: str({ default: "postgres" }),
     DB_USERNAME: str({ default: "username" }),
     DB_PASSWORD: str({ default: "password" }),
+    DB_SSLMODE: bool({ default: false }),
 
     REDIS_HOST: str({ default: "localhost" }),
     REDIS_PORT: port({ default: 5432 }),

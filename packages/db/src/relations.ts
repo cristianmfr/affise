@@ -8,10 +8,20 @@ const relations = defineRelations(schema, (r) => ({
       from: r.users.id,
       to: r.accounts.userId,
     }),
+    tags: r.many.tags({
+      from: r.users.id,
+      to: r.tags.userId,
+    }),
   },
-  account: {
+  accounts: {
     user: r.one.users({
       from: r.accounts.userId,
+      to: r.users.id,
+    }),
+  },
+  tags: {
+    user: r.one.users({
+      from: r.tags.userId,
       to: r.users.id,
     }),
   },
