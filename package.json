@@ -1,0 +1,41 @@
+{
+  "name": "affise",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "@types/bun": "^1.4.5",
+      "better-auth": "^1.7.30",
+      "dotenv": "^18.0.10",
+      "drizzle-orm": "1.0.0-rc.6",
+      "typescript": "7.0.2",
+      "ioredis": "^6.1.1"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "db:push": "turbo run db:push -F @affise/db --",
+    "db:studio": "turbo run db:studio -F @affise/db --",
+    "db:generate": "turbo run db:generate -F @affise/db --",
+    "db:migrate": "turbo run db:migrate -F @affise/db --",
+    "db:start": "docker compose up -d postgres redis",
+    "db:watch": "docker compose up postgres redis",
+    "db:stop": "docker compose stop postgres redis",
+    "db:down": "docker compose down postgres redis"
+  },
+  "devDependencies": {
+    "@affise/tsconfig": "*",
+    "@types/bun": "catalog:",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "turbo": "^2.11.14",
+    "typescript": "catalog:",
+    "ultracite": "8.3.2"
+  },
+  "packageManager": "bun@1.4.5"
+}

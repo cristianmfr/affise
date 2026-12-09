@@ -1,0 +1,22 @@
+{
+  "name": "@affise/auth",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@affise/db": "*",
+    "@affise/env": "*",
+    "@better-auth/redis-storage": "^1.7.30",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "ioredis": "catalog:"
+  },
+  "devDependencies": {
+    "@affise/tsconfig": "*",
+    "typescript": "catalog:"
+  }
+}

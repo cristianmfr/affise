@@ -1,0 +1,3 @@
+{
+  "extends": "@affise/tsconfig/base.json"
+}

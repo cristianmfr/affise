@@ -1,0 +1,20 @@
+{
+  "name": "@affise/env",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "catalog:",
+    "envalid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@affise/tsconfig": "*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

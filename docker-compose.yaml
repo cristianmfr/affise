@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: bitnami/postgresql:latest
+    container_name: affise-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRESQL_USERNAME: docker
+      POSTGRESQL_PASSWORD: docker
+      POSTGRESQL_DATABASE: affise
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/bitnami/postgresql/affise
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d affise"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - affise-network
+
+  redis:
+    image: bitnami/redis:latest
+    container_name: affise-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: docker
+      REDIS_AOF_ENABLED: yes
+      REDIS_MAXMEMORY: 256mb
+      REDIS_MAXMEMORY_POLICY: allkeys-lru
+      REDIS_REPLICATION_MODE: master
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/bitnami/redis/affise
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "redis_password", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - affise-network
+
+networks:
+  affise-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

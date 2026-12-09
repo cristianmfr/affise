@@ -1,0 +1,29 @@
+{
+  "name": "@affise/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/main.ts"
+  },
+  "dependencies": {
+    "@affise/auth": "*",
+    "@affise/db": "*",
+    "@affise/env": "*",
+    "@elysia/cors": "^1.4.3",
+    "@elysia/openapi": "^1.4.17",
+    "@elysia/opentelemetry": "^1.4.12",
+    "@opentelemetry/sdk-trace-node": "^2.12.1",
+    "drizzle-orm": "catalog:",
+    "elysia": "^1.4.32",
+    "envalid": "^9.0.0",
+    "ioredis": "catalog:",
+    "logixlysia": "^6.16.0",
+    "pino": "^10.4.0",
+    "resend": "^6.43.0"
+  },
+  "devDependencies": {
+    "@affise/tsconfig": "*",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}
