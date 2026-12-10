@@ -4,7 +4,7 @@ import { errorResponse, paginationMetadata } from "@/common/schema";
 
 import { tagInsertSchema, tagSelectSchema, tagUpdateSchema } from "./schema";
 
-namespace TagsModel {
+export namespace TagsModel {
   export const tagResponse = t.Omit(tagSelectSchema, ["userId"]);
   export const tagError = errorResponse("Tag not found.");
 
@@ -59,20 +59,20 @@ namespace TagsModel {
   export const deleteTagError = errorResponse("Error when deleting tag.");
 }
 
-type TagResponse = typeof TagsModel.tagResponse.static;
-type TagIdParamsRequest = typeof TagsModel.tagIdParamsRequest.static;
-type QueryTagsRequest = typeof TagsModel.queryTagsRequest.static;
-type QueryTagsResponse = typeof TagsModel.queryTagsResponse.static;
-type CreateTagRequest = typeof TagsModel.createTagRequest.static;
-type CreateTagResponse = typeof TagsModel.createTagResponse.static;
-type CreateTagError = typeof TagsModel.createTagError.static;
-type UpdateTagRequest = typeof TagsModel.updateTagRequest.static;
-type UpdateTagResponse = typeof TagsModel.updateTagResponse.static;
-type UpdateTagError = typeof TagsModel.updateTagError.static;
-type DeleteTagResponse = typeof TagsModel.deleteTagResponse.static;
-type DeleteTagError = typeof TagsModel.deleteTagError.static;
+export type TagResponse = typeof TagsModel.tagResponse.static;
+export type TagIdParamsRequest = typeof TagsModel.tagIdParamsRequest.static;
+export type QueryTagsRequest = typeof TagsModel.queryTagsRequest.static;
+export type QueryTagsResponse = typeof TagsModel.queryTagsResponse.static;
+export type CreateTagRequest = typeof TagsModel.createTagRequest.static;
+export type CreateTagResponse = typeof TagsModel.createTagResponse.static;
+export type CreateTagError = typeof TagsModel.createTagError.static;
+export type UpdateTagRequest = typeof TagsModel.updateTagRequest.static;
+export type UpdateTagResponse = typeof TagsModel.updateTagResponse.static;
+export type UpdateTagError = typeof TagsModel.updateTagError.static;
+export type DeleteTagResponse = typeof TagsModel.deleteTagResponse.static;
+export type DeleteTagError = typeof TagsModel.deleteTagError.static;
 
-const tagsModelPlugin = new Elysia().model({
+export const tagsModelPlugin = new Elysia().model({
   "tag.response": TagsModel.tagResponse,
   "tag.error": TagsModel.tagError,
   "tag.id.params.request": TagsModel.tagIdParamsRequest,
@@ -87,20 +87,3 @@ const tagsModelPlugin = new Elysia().model({
   "tag.delete.response": TagsModel.deleteTagResponse,
   "tag.delete.error": TagsModel.deleteTagError,
 });
-
-export {
-  tagsModelPlugin,
-  TagsModel,
-  type TagResponse,
-  type TagIdParamsRequest,
-  type QueryTagsRequest,
-  type QueryTagsResponse,
-  type CreateTagRequest,
-  type CreateTagResponse,
-  type CreateTagError,
-  type UpdateTagRequest,
-  type UpdateTagResponse,
-  type UpdateTagError,
-  type DeleteTagResponse,
-  type DeleteTagError,
-};

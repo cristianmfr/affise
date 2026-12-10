@@ -5,7 +5,7 @@ import { authMacro } from "@/middleware/auth-macro";
 import { tagsModelPlugin } from "./model";
 import { TagsService } from "./service";
 
-const TagsController = new Elysia({ tags: ["Tags"], prefix: "/tags" })
+export const TagsController = new Elysia({ tags: ["Tags"], prefix: "/tags" })
   .use(authMacro)
   .use(tagsModelPlugin)
   .get(
@@ -114,5 +114,3 @@ const TagsController = new Elysia({ tags: ["Tags"], prefix: "/tags" })
       },
     }
   );
-
-export { TagsController };

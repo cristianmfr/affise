@@ -1,17 +1,18 @@
 "use client";
 
-import { Button, Separator } from "@heroui/react";
+import { Button } from "@affise/ui/components/button";
+import { Separator } from "@affise/ui/components/separator";
 import Image from "next/image";
 
-import { LoginForm } from "@/components/forms/login-form";
+import { LoginForm } from "@/components/auth/login-form";
 import { Logo } from "@/components/logo";
 
-export default function Login() {
+export default function Page() {
   return (
     <div className="flex h-full w-full flex-1 flex-col items-center justify-center">
       <div className="flex w-full max-w-[330px] flex-col items-center gap-4">
-        <div className="bg-accent flex size-18 items-center justify-center rounded-full">
-          <Logo className="fill-accent-foreground size-16" />
+        <div className="bg-primary flex size-18 items-center justify-center rounded-full">
+          <Logo className="fill-primary-foreground size-16" />
         </div>
         <div className="my-2 flex flex-col items-center justify-center">
           <div className="flex items-center gap-2">
@@ -19,12 +20,12 @@ export default function Login() {
               Boas vindas ao Affise
             </h1>
           </div>
-          <p className="text-muted text-sm font-light select-none">
+          <p className="text-muted-foreground text-sm font-light select-none">
             Sua contabilidade pessoal descomplicada
           </p>
         </div>
 
-        <Button type="button" variant="tertiary" fullWidth>
+        <Button type="button" variant="secondary" size="lg" className="w-full">
           <Image
             src="/google.svg"
             alt="Google"
@@ -36,7 +37,7 @@ export default function Login() {
         </Button>
 
         <div className="relative flex w-full items-center justify-center py-2">
-          <span className="text-muted/80 bg-background absolute px-2 text-[10px] font-medium uppercase select-none">
+          <span className="text-muted-foreground/80 bg-background absolute px-2 text-[10px] font-medium uppercase select-none">
             Ou entre com seu e-mail
           </span>
           <Separator />

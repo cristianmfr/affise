@@ -1,6 +1,6 @@
 import * as p from "drizzle-orm/pg-core";
 
-const baseColumns = {
+export const baseColumns = {
   id: p
     .text("id")
     .primaryKey()
@@ -12,5 +12,3 @@ const baseColumns = {
     .$onUpdate(() => new Date())
     .notNull(),
 };
-
-export { baseColumns };

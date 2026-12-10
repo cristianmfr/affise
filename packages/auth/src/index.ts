@@ -13,7 +13,12 @@ interface AuthConfig {
   onSendEmail: (email: string, url: string) => Promise<void>;
 }
 
-function createAuth({ database, storage, env, onSendEmail }: AuthConfig) {
+export function createAuth({
+  database,
+  storage,
+  env,
+  onSendEmail,
+}: AuthConfig) {
   return betterAuth({
     database: drizzleAdapter(database, {
       provider: "pg",
@@ -71,6 +76,4 @@ function createAuth({ database, storage, env, onSendEmail }: AuthConfig) {
   });
 }
 
-type Session = ReturnType<typeof createAuth>["$Infer"]["Session"];
-
-export { createAuth, type Session };
+export type Session = ReturnType<typeof createAuth>["$Infer"]["Session"];

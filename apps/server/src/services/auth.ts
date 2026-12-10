@@ -15,11 +15,9 @@ async function onSendEmail(email: string, url: string) {
   });
 }
 
-const auth = createAuth({
+export const auth = createAuth({
   database: db,
   storage: redis,
   onSendEmail,
   env,
 });
-
-export { auth };

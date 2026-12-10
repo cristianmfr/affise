@@ -3,7 +3,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 
 import { relations } from "./relations";
 
-function createDb(env: Env) {
+export function createDb(env: Env) {
   return drizzle({
     connection: {
       host: env.DB_HOST,
@@ -16,6 +16,4 @@ function createDb(env: Env) {
   });
 }
 
-type Database = ReturnType<typeof createDb>;
-
-export { createDb, type Database };
+export type Database = ReturnType<typeof createDb>;

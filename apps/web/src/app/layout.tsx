@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Onest } from "next/font/google";
 
-import "./globals.css";
+import "@affise/ui/globals.css";
 import { RootProvider } from "./provider";
 
 export const fontOnest = Onest({

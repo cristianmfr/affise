@@ -19,5 +19,9 @@ export default defineConfig({
     "no-redeclare": "off",
     "arrow-body-style": "off",
     "typescript/no-explicit-any": "off",
+    "jsx-a11y/label-has-associated-control": "off",
+    "react/set-state-in-effect": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "no-param-reassign": "off",
   },
 });

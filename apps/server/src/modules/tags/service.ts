@@ -10,7 +10,7 @@ import type {
 } from "./model";
 import { tagColumnsSchema, upsertTagColumnsSchema } from "./schema";
 
-abstract class TagsService {
+export abstract class TagsService {
   static async getPaginatedTags(userId: string, input: QueryTagsRequest) {
     const page = input.page ?? 1;
     const limit = input.limit ?? 10;
@@ -107,5 +107,3 @@ abstract class TagsService {
     return deletedTag;
   }
 }
-
-export { TagsService };

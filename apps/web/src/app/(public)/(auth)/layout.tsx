@@ -2,7 +2,7 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: LayoutProps) {
   return (
     <div className="bg-background grid h-dvh w-full grid-cols-12">
       <div className="col-span-7 mx-auto h-full w-full">
@@ -12,5 +12,3 @@ function Layout({ children }: LayoutProps) {
     </div>
   );
 }
-
-export default Layout;

@@ -3,7 +3,7 @@ import * as p from "drizzle-orm/pg-core";
 import { baseColumns } from "../utils/base-columns";
 import { users } from "./users";
 
-const accounts = p.pgTable("accounts", {
+export const accounts = p.pgTable("accounts", {
   ...baseColumns,
   accountId: p.text("account_id").notNull(),
   providerId: p.text("provider_id").notNull(),
@@ -19,5 +19,3 @@ const accounts = p.pgTable("accounts", {
   scope: p.text("scope"),
   password: p.text("password"),
 });
-
-export { accounts };

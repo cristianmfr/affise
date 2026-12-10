@@ -7,9 +7,11 @@
     "start": "next start"
   },
   "dependencies": {
+    "@affise/ui": "*",
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "@hookform/resolvers": "^7.0.12",
+    "@tabler/icons-react": "catalog:",
     "@teispace/next-themes": "catalog:",
     "better-auth": "catalog:",
     "next": "16.5.1",
@@ -19,6 +21,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "catalog:",
     "@types/react": "^catalog:",

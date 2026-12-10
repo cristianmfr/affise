@@ -6,17 +6,10 @@ import {
   createUpdateSchema,
 } from "drizzle-orm/typebox-legacy";
 
-const { userId, ...tagColumnsSchema } = getColumns(tags);
-const { createdAt, updatedAt, ...upsertTagColumnsSchema } = tagColumnsSchema;
+export const { userId, ...tagColumnsSchema } = getColumns(tags);
+export const { createdAt, updatedAt, ...upsertTagColumnsSchema } =
+  tagColumnsSchema;
 
-const tagInsertSchema = createInsertSchema(tags);
-const tagSelectSchema = createSelectSchema(tags);
-const tagUpdateSchema = createUpdateSchema(tags);
-
-export {
-  tagInsertSchema,
-  tagSelectSchema,
-  tagUpdateSchema,
-  tagColumnsSchema,
-  upsertTagColumnsSchema,
-};
+export const tagInsertSchema = createInsertSchema(tags);
+export const tagSelectSchema = createSelectSchema(tags);
+export const tagUpdateSchema = createUpdateSchema(tags);

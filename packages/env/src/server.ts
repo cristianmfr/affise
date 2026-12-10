@@ -8,7 +8,7 @@ const posInt = makeValidator<number>((input) => {
   return n;
 });
 
-function validateEnv(processEnv: NodeJS.ProcessEnv) {
+export function validateEnv(processEnv: NodeJS.ProcessEnv) {
   return cleanEnv(processEnv, {
     NODE_ENV: str({
       choices: ["development", "test", "production", "staging"],
@@ -49,6 +49,4 @@ function validateEnv(processEnv: NodeJS.ProcessEnv) {
   });
 }
 
-type Env = ReturnType<typeof validateEnv>;
-
-export { validateEnv, type Env };
+export type Env = ReturnType<typeof validateEnv>;

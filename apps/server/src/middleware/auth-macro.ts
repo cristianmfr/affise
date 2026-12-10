@@ -2,7 +2,7 @@ import { Elysia } from "elysia";
 
 import { auth } from "@/services/auth";
 
-const authMacro = new Elysia({ name: "auth-macro" }).macro({
+export const authMacro = new Elysia({ name: "auth-macro" }).macro({
   auth: {
     async resolve({ status, request: { headers } }) {
       const session = await auth.api.getSession({
@@ -20,5 +20,3 @@ const authMacro = new Elysia({ name: "auth-macro" }).macro({
     },
   },
 });
-
-export { authMacro };

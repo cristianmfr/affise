@@ -1,21 +1,20 @@
 "use client";
 
+import { TooltipProvider } from "@affise/ui/components/tooltip";
 import { ThemeProvider } from "@teispace/next-themes/client";
 
 interface RootProviderProps {
   children: React.ReactNode;
 }
 
-function RootProvider({ children }: RootProviderProps) {
+export function RootProvider({ children }: RootProviderProps) {
   return (
     <ThemeProvider
       attribute="class"
       defaultTheme="dark"
       disableTransitionOnChange
     >
-      {children}
+      <TooltipProvider>{children}</TooltipProvider>
     </ThemeProvider>
   );
 }
-
-export { RootProvider };

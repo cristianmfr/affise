@@ -8,7 +8,7 @@ import { auth } from "@/services/auth";
 
 import { TagsController } from "./modules/tags";
 
-const app = new Elysia({
+export const app = new Elysia({
   serve: { maxRequestBodySize: env.MAX_BODY_SIZE },
 })
   .use(
@@ -46,5 +46,3 @@ const app = new Elysia({
   )
   .mount(auth.handler)
   .group("/api", (group) => group.use(TagsController));
-
-export { app };

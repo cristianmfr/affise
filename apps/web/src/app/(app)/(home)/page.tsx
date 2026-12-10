@@ -1,7 +1,3 @@
-export default function Home() {
-  return (
-    <div>
-      <div>Hello world!</div>
-    </div>
-  );
+export default function Page() {
+  return <div>Home</div>;
 }

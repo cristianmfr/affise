@@ -1,13 +1,15 @@
 "use client";
 
-import { Button, Input, Label } from "@heroui/react";
+import { Button } from "@affise/ui/components/button";
+import { Input } from "@affise/ui/components/input";
+import { Label } from "@affise/ui/components/label";
 import { Controller } from "react-hook-form";
 import { z } from "zod";
 
 import { useZodForm } from "@/hooks/use-zod-form";
 import { auth } from "@/services/auth";
 
-function LoginForm() {
+export function LoginForm() {
   const form = useZodForm(
     z.object({
       email: z.email(),
@@ -40,7 +42,7 @@ function LoginForm() {
               value={field.value ?? ""}
               type="email"
               placeholder="exemplo@email.com"
-              fullWidth
+              className="h-11 w-full md:h-10"
             />
           </div>
         )}
@@ -62,18 +64,15 @@ function LoginForm() {
               value={field.value ?? ""}
               type="password"
               placeholder="••••••••"
-
-              fullWidth
+              className="h-11 w-full md:h-10"
             />
           </div>
         )}
       />
 
-      <Button type="submit" fullWidth>
+      <Button type="submit" size="lg" className="w-full">
         Entrar
       </Button>
     </form>
   );
 }
-
-export { LoginForm };
